@@ -1,1866 +1,390 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bharath Raj J — Game Developer</title>
-  <meta name="description" content="Game Developer specializing in Phaser 3 & JavaScript. 20+ games, 5M+ players." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800&family=Orbitron:wght@700;900&display=swap"
-    rel="stylesheet" />
-
-  <style>
-    /* ============================================================
-       DESIGN TOKENS
-    ============================================================ */
-    :root {
-      /* Colors */
-      --c-bg: #07071a;
-      --c-bg2: #0f0f2e;
-      --c-bg3: #161644;
-      --c-text: #dde1ff;
-      --c-muted: #7880b8;
-
-      --c-sky: #00cfff;
-      --c-pink: #ff4fc8;
-      --c-yellow: #ffe600;
-      --c-purple: #a855f7;
-      --c-green: #22ee88;
-      --c-orange: #ff8c00;
-      --c-red: #ff3b5c;
-      --c-white: #ffffff;
-
-      /* Typography */
-      --f-display: 'Orbitron', sans-serif;
-      --f-pixel: 'Press Start 2P', monospace;
-      --f-body: 'Nunito', sans-serif;
-
-      /* Spacing */
-      --sp-xs: 0.5rem;
-      --sp-sm: 1rem;
-      --sp-md: 1.5rem;
-      --sp-lg: 2.5rem;
-      --sp-xl: 4rem;
-      --sp-2xl: 6rem;
-
-      /* Radii */
-      --r-sm: 8px;
-      --r-md: 14px;
-      --r-lg: 20px;
-      --r-xl: 28px;
-      --r-pill: 999px;
-
-      /* Transitions */
-      --t-fast: 0.15s ease;
-      --t-base: 0.25s ease;
-      --t-slow: 0.5s ease;
-
-      /* Shadows */
-      --shadow-sky: 0 0 28px rgba(0, 207, 255, 0.3);
-      --shadow-pink: 0 0 28px rgba(255, 79, 200, 0.3);
-      --shadow-yellow: 0 0 28px rgba(255, 230, 0, 0.3);
-      --shadow-purple: 0 0 28px rgba(168, 85, 247, 0.3);
-      --shadow-green: 0 0 28px rgba(34, 238, 136, 0.3);
-    }
-
-    /* ============================================================
-       RESET & BASE
-    ============================================================ */
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--c-bg);
-      color: var(--c-text);
-      font-family: var(--f-body);
-      font-size: 16px;
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-
-    a {
-      text-decoration: none;
-    }
-
-    ul {
-      list-style: none;
-    }
-
-
-
-    /* ============================================================
-       LAYOUT UTILITIES
-    ============================================================ */
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 var(--sp-lg);
-    }
-
-    .section {
-      padding: var(--sp-2xl) 0;
-      position: relative;
-      z-index: 1;
-    }
-
-    .divider {
-      height: 2px;
-      background: linear-gradient(90deg,
-          transparent,
-          rgba(168, 85, 247, 0.3),
-          rgba(0, 207, 255, 0.3),
-          transparent);
-    }
-
-    /* ============================================================
-       SECTION HEADER
-    ============================================================ */
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: var(--sp-sm);
-      margin-bottom: var(--sp-xl);
-    }
-
-    .section-header__num {
-      font-family: var(--f-pixel);
-      font-size: 9px;
-      padding: 7px 12px;
-      border-radius: var(--r-sm);
-      border: 2px solid;
-    }
-
-    .section-header__num--sky {
-      background: rgba(0, 207, 255, 0.12);
-      color: var(--c-sky);
-      border-color: rgba(0, 207, 255, 0.4);
-    }
-
-    .section-header__num--pink {
-      background: rgba(255, 79, 200, 0.12);
-      color: var(--c-pink);
-      border-color: rgba(255, 79, 200, 0.4);
-    }
-
-    .section-header__num--yellow {
-      background: rgba(255, 230, 0, 0.12);
-      color: var(--c-yellow);
-      border-color: rgba(255, 230, 0, 0.4);
-    }
-
-    .section-header__num--green {
-      background: rgba(34, 238, 136, 0.12);
-      color: var(--c-green);
-      border-color: rgba(34, 238, 136, 0.4);
-    }
-
-    .section-header__num--purple {
-      background: rgba(168, 85, 247, 0.12);
-      color: var(--c-purple);
-      border-color: rgba(168, 85, 247, 0.4);
-    }
-
-    .section-header__title {
-      font-family: var(--f-display);
-      font-size: clamp(16px, 2.5vw, 26px);
-      font-weight: 900;
-      color: var(--c-white);
-      letter-spacing: 2px;
-    }
-
-    .section-header__line {
-      flex: 1;
-      height: 2px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent);
-    }
-
-    /* ============================================================
-       SCROLL REVEAL
-    ============================================================ */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px) scale(0.97);
-      transition: opacity var(--t-slow), transform var(--t-slow);
-    }
-
-    .reveal--left {
-      transform: translateX(-28px);
-    }
-
-    .reveal--right {
-      transform: translateX(28px);
-    }
-
-    .reveal.is-visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* ============================================================
-       RAINBOW BAR
-    ============================================================ */
-    .rainbow-bar {
-      height: 5px;
-      background: linear-gradient(90deg,
-          var(--c-red), var(--c-orange), var(--c-yellow),
-          var(--c-green), var(--c-sky), var(--c-purple), var(--c-pink));
-      background-size: 200% 100%;
-      animation: rainbowShift 3s linear infinite;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-
-    /* ============================================================
-       NAVIGATION
-    ============================================================ */
-    .nav {
-      position: sticky;
-      top: 5px;
-      z-index: 999;
-      background: rgba(7, 7, 26, 0.92);
-      backdrop-filter: blur(18px);
-      border-bottom: 2px solid rgba(168, 85, 247, 0.25);
-      padding: 0 var(--sp-lg);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 60px;
-    }
-
-    .nav__logo {
-      font-family: var(--f-pixel);
-      font-size: 11px;
-      background: linear-gradient(90deg, var(--c-sky), var(--c-pink));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .nav__links {
-      display: flex;
-      gap: var(--sp-lg);
-    }
-
-    .nav__link {
-      font-family: var(--f-pixel);
-      font-size: 8px;
-      color: var(--c-muted);
-      letter-spacing: 1px;
-      padding: 4px 0;
-      position: relative;
-      transition: color var(--t-fast);
-    }
-
-    .nav__link::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--c-yellow);
-      transition: width var(--t-base);
-    }
-
-    .nav__link:hover {
-      color: var(--c-yellow);
-    }
-
-    .nav__link:hover::after {
-      width: 100%;
-    }
-
-    .nav__badge {
-      font-family: var(--f-pixel);
-      font-size: 7px;
-      background: var(--c-green);
-      color: #000;
-      padding: 5px 10px;
-      border-radius: var(--r-sm);
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    /* ============================================================
-       HERO
-    ============================================================ */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 80px var(--sp-lg) var(--sp-lg);
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Ambient blobs */
-    .hero__blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(70px);
-      pointer-events: none;
-      animation: floatBlob ease-in-out infinite;
-    }
-
-    .hero__blob--1 {
-      width: 500px;
-      height: 500px;
-      background: rgba(168, 85, 247, 0.16);
-      top: -120px;
-      right: -100px;
-      animation-duration: 7s;
-    }
-
-    .hero__blob--2 {
-      width: 300px;
-      height: 300px;
-      background: rgba(0, 207, 255, 0.13);
-      bottom: 0;
-      left: -80px;
-      animation-duration: 9s;
-      animation-delay: -3s;
-    }
-
-    .hero__blob--3 {
-      width: 200px;
-      height: 200px;
-      background: rgba(255, 79, 200, 0.12);
-      top: 35%;
-      left: 22%;
-      animation-duration: 6s;
-      animation-delay: -2s;
-    }
-
-    /* Stars canvas placeholder — generated via JS */
-    .hero__stars {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .star {
-      position: absolute;
-      background: white;
-      border-radius: 50%;
-      animation: twinkle ease-in-out infinite;
-    }
-
-    .hero__content {
-      position: relative;
-      z-index: 2;
-      max-width: 960px;
-      width: 100%;
-    }
-
-    /* Level badge */
-    .hero__badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255, 230, 0, 0.1);
-      border: 2px solid var(--c-yellow);
-      border-radius: var(--r-pill);
-      padding: 6px 18px;
-      font-family: var(--f-pixel);
-      font-size: 8px;
-      color: var(--c-yellow);
-      letter-spacing: 2px;
-      margin-bottom: var(--sp-md);
-      animation: glowPulse 2.5s ease-in-out infinite;
-    }
-
-    .hero__badge::before {
-      content: '★';
-      animation: spin 3s linear infinite;
-      display: inline-block;
-    }
-
-    .hero__name {
-      font-family: var(--f-display);
-      font-size: clamp(36px, 7vw, 84px);
-      font-weight: 900;
-      line-height: 1.0;
-      color: var(--c-white);
-      margin-bottom: 0.4rem;
-      animation: nameGlow 3s ease-in-out infinite;
-    }
-
-    .hero__role {
-      font-family: var(--f-pixel);
-      font-size: clamp(10px, 2.2vw, 15px);
-      background: linear-gradient(90deg, var(--c-sky), var(--c-pink), var(--c-yellow));
-      background-size: 200% 100%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: rainbowShift 2s linear infinite;
-      margin-bottom: var(--sp-md);
-    }
-
-    .hero__desc {
-      font-size: 18px;
-      max-width: 640px;
-      margin-bottom: var(--sp-lg);
-      font-weight: 700;
-      line-height: 1.8;
-    }
-
-    .hero__desc strong {
-      color: var(--c-sky);
-    }
-
-    .hero__desc em {
-      font-style: normal;
-      color: var(--c-pink);
-      font-weight: 800;
-    }
-
-    /* Stats row */
-    .hero__stats {
-      display: flex;
-      gap: var(--sp-sm);
-      flex-wrap: wrap;
-      margin-bottom: var(--sp-lg);
-    }
-
-    .stat-pill {
-      background: var(--c-bg2);
-      border: 2px solid;
-      border-radius: var(--r-md);
-      padding: 14px 20px;
-      text-align: center;
-      flex: 1;
-      min-width: 100px;
-      position: relative;
-      overflow: hidden;
-      transition: transform var(--t-base);
-    }
-
-    .stat-pill:hover {
-      transform: translateY(-4px) scale(1.04);
-    }
-
-    .stat-pill:nth-child(1) {
-      border-color: var(--c-sky);
-      color: var(--c-sky);
-    }
-
-    .stat-pill:nth-child(2) {
-      border-color: var(--c-pink);
-      color: var(--c-pink);
-    }
-
-    .stat-pill:nth-child(3) {
-      border-color: var(--c-yellow);
-      color: var(--c-yellow);
-    }
-
-    .stat-pill:nth-child(4) {
-      border-color: var(--c-green);
-      color: var(--c-green);
-    }
-
-    .stat-pill__number {
-      font-family: var(--f-display);
-      font-size: 28px;
-      font-weight: 900;
-      display: block;
-      text-shadow: 0 0 18px currentColor;
-    }
-
-    .stat-pill__label {
-      font-family: var(--f-pixel);
-      font-size: 6px;
-      color: var(--c-muted);
-      letter-spacing: 1px;
-      display: block;
-      margin-top: 4px;
-    }
-
-    /* CTA buttons */
-    .hero__actions {
-      display: flex;
-      gap: var(--sp-sm);
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      font-family: var(--f-pixel);
-      font-size: 9px;
-      padding: 15px 26px;
-      border-radius: var(--r-sm);
-      letter-spacing: 1px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      transition: transform var(--t-base), box-shadow var(--t-base);
-      border: 3px solid transparent;
-    }
-
-    .btn--primary {
-      background: linear-gradient(135deg, var(--c-purple), var(--c-pink));
-      color: var(--c-white);
-      box-shadow: 0 6px 30px rgba(168, 85, 247, 0.45);
-    }
-
-    .btn--primary:hover {
-      transform: translateY(-4px) scale(1.04);
-      box-shadow: 0 12px 40px rgba(168, 85, 247, 0.65);
-    }
-
-    .btn--secondary {
-      background: transparent;
-      color: var(--c-sky);
-      border-color: var(--c-sky);
-      box-shadow: 0 0 20px rgba(0, 207, 255, 0.15) inset;
-    }
-
-    .btn--secondary:hover {
-      background: rgba(0, 207, 255, 0.1);
-      transform: translateY(-4px);
-    }
-
-    /* ============================================================
-       ACHIEVEMENTS
-    ============================================================ */
-    .achievements-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: var(--sp-md);
-    }
-
-    .achievement-card {
-      border-radius: var(--r-lg);
-      padding: 2rem var(--sp-md);
-      text-align: center;
-      border: 2px solid;
-      transition: transform var(--t-base), box-shadow var(--t-base);
-    }
-
-    .achievement-card:hover {
-      transform: translateY(-8px) scale(1.04);
-    }
-
-    .achievement-card:nth-child(1) {
-      background: linear-gradient(135deg, rgba(0, 207, 255, 0.18), rgba(0, 207, 255, 0.04));
-      border-color: rgba(0, 207, 255, 0.45);
-    }
-
-    .achievement-card:nth-child(2) {
-      background: linear-gradient(135deg, rgba(255, 79, 200, 0.18), rgba(255, 79, 200, 0.04));
-      border-color: rgba(255, 79, 200, 0.45);
-    }
-
-    .achievement-card:nth-child(3) {
-      background: linear-gradient(135deg, rgba(255, 230, 0, 0.18), rgba(255, 230, 0, 0.04));
-      border-color: rgba(255, 230, 0, 0.45);
-    }
-
-    .achievement-card:nth-child(4) {
-      background: linear-gradient(135deg, rgba(34, 238, 136, 0.18), rgba(34, 238, 136, 0.04));
-      border-color: rgba(34, 238, 136, 0.45);
-    }
-
-    .achievement-card__emoji {
-      font-size: 38px;
-      display: block;
-      margin-bottom: 12px;
-    }
-
-    .achievement-card__number {
-      font-family: var(--f-display);
-      font-size: 34px;
-      font-weight: 900;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .achievement-card:nth-child(1) .achievement-card__number {
-      color: var(--c-sky);
-      text-shadow: var(--shadow-sky);
-    }
-
-    .achievement-card:nth-child(2) .achievement-card__number {
-      color: var(--c-pink);
-      text-shadow: var(--shadow-pink);
-    }
-
-    .achievement-card:nth-child(3) .achievement-card__number {
-      color: var(--c-yellow);
-      text-shadow: var(--shadow-yellow);
-    }
-
-    .achievement-card:nth-child(4) .achievement-card__number {
-      color: var(--c-green);
-      text-shadow: var(--shadow-green);
-    }
-
-    .achievement-card__label {
-      font-family: var(--f-pixel);
-      font-size: 7px;
-      color: var(--c-muted);
-      letter-spacing: 1px;
-      line-height: 1.9;
-    }
-
-    /* ============================================================
-       EXPERIENCE
-    ============================================================ */
-    .experience-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--sp-md);
-    }
-
-    .experience-card {
-      background: var(--c-bg2);
-      border-radius: var(--r-lg);
-      border: 2px solid;
-      padding: var(--sp-lg);
-      position: relative;
-      overflow: hidden;
-      transition: transform var(--t-base), box-shadow var(--t-base);
-    }
-
-    .experience-card:hover {
-      transform: translateX(5px);
-    }
-
-    /* Accent stripe */
-    .experience-card::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: 5px;
-      border-radius: 0 18px 18px 0;
-    }
-
-    .experience-card--current {
-      border-color: rgba(34, 238, 136, 0.4);
-    }
-
-    .experience-card--current::after {
-      background: linear-gradient(180deg, var(--c-green), var(--c-sky));
-    }
-
-    .experience-card--prev {
-      border-color: rgba(0, 207, 255, 0.4);
-    }
-
-    .experience-card--prev::after {
-      background: linear-gradient(180deg, var(--c-sky), var(--c-purple));
-    }
-
-    .experience-card__header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: var(--sp-sm);
-      margin-bottom: var(--sp-sm);
-    }
-
-    .experience-card__company {
-      font-family: var(--f-display);
-      font-size: 18px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .experience-card--current .experience-card__company {
-      color: var(--c-green);
-    }
-
-    .experience-card--prev .experience-card__company {
-      color: var(--c-sky);
-    }
-
-    .experience-card__title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--c-text);
-    }
-
-    .experience-card__date {
-      font-family: var(--f-pixel);
-      font-size: 7px;
-      padding: 7px 13px;
-      border-radius: var(--r-pill);
-      white-space: nowrap;
-      border: 1px solid;
-    }
-
-    .experience-card--current .experience-card__date {
-      background: rgba(34, 238, 136, 0.12);
-      color: var(--c-green);
-      border-color: rgba(34, 238, 136, 0.35);
-    }
-
-    .experience-card--prev .experience-card__date {
-      background: rgba(0, 207, 255, 0.12);
-      color: var(--c-sky);
-      border-color: rgba(0, 207, 255, 0.35);
-    }
-
-    .experience-card__bullets {
-      margin-bottom: var(--sp-sm);
-    }
-
-    .experience-card__bullets li {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      padding: 5px 0;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--c-text);
-    }
-
-    .experience-card__bullets li::before {
-      content: '◆';
-      font-size: 9px;
-      margin-top: 5px;
-      flex-shrink: 0;
-    }
-
-    .experience-card--current .experience-card__bullets li::before {
-      color: var(--c-green);
-    }
-
-    .experience-card--prev .experience-card__bullets li::before {
-      color: var(--c-sky);
-    }
-
-    .tag-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tag {
-      font-family: var(--f-pixel);
-      font-size: 6px;
-      padding: 6px 11px;
-      border-radius: var(--r-sm);
-      border: 1px solid;
-      letter-spacing: 1px;
-    }
-
-    .tag--green {
-      background: rgba(34, 238, 136, 0.08);
-      color: var(--c-green);
-      border-color: rgba(34, 238, 136, 0.28);
-    }
-
-    .tag--sky {
-      background: rgba(0, 207, 255, 0.08);
-      color: var(--c-sky);
-      border-color: rgba(0, 207, 255, 0.28);
-    }
-
-    /* Live badge */
-    .badge-live {
-      background: var(--c-green);
-      color: #000;
-      font-family: var(--f-pixel);
-      font-size: 6px;
-      padding: 4px 10px;
-      border-radius: var(--r-pill);
-      animation: pulse 1.5s ease-in-out infinite;
-    }
-
-    /* ============================================================
-       SKILLS
-    ============================================================ */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: var(--sp-md);
-    }
-
-    .skill-card {
-      background: var(--c-bg2);
-      border-radius: var(--r-lg);
-      padding: var(--sp-md);
-      border: 2px solid rgba(255, 255, 255, 0.07);
-      transition: border-color var(--t-base);
-    }
-
-    .skill-card:hover {
-      border-color: rgba(255, 255, 255, 0.18);
-    }
-
-    .skill-card__header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--f-display);
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: var(--sp-md);
-    }
-
-    .skill-card__icon {
-      font-size: 20px;
-    }
-
-    /* Per-card color themes */
-    .skill-card:nth-child(1) .skill-card__header {
-      color: var(--c-purple);
-    }
-
-    .skill-card:nth-child(2) .skill-card__header {
-      color: var(--c-sky);
-    }
-
-    .skill-card:nth-child(3) .skill-card__header {
-      color: var(--c-yellow);
-    }
-
-    .skill-card:nth-child(4) .skill-card__header {
-      color: var(--c-green);
-    }
-
-    .skill-bar {
-      margin-bottom: 14px;
-    }
-
-    .skill-bar__meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
-
-    .skill-bar__pct {
-      font-family: var(--f-display);
-      font-size: 12px;
-    }
-
-    .skill-card:nth-child(1) .skill-bar__pct {
-      color: var(--c-purple);
-    }
-
-    .skill-card:nth-child(2) .skill-bar__pct {
-      color: var(--c-sky);
-    }
-
-    .skill-card:nth-child(3) .skill-bar__pct {
-      color: var(--c-yellow);
-    }
-
-    .skill-card:nth-child(4) .skill-bar__pct {
-      color: var(--c-green);
-    }
-
-    .skill-bar__track {
-      height: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 5px;
-      overflow: hidden;
-    }
-
-    .skill-bar__fill {
-      height: 100%;
-      border-radius: 5px;
-      width: 0;
-      transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-    }
-
-    /* Shimmer on filled bar */
-    .skill-bar__fill::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent 40%, rgba(255, 255, 255, 0.35));
-      border-radius: inherit;
-    }
-
-    .skill-card:nth-child(1) .skill-bar__fill {
-      background: linear-gradient(90deg, var(--c-purple), var(--c-pink));
-    }
-
-    .skill-card:nth-child(2) .skill-bar__fill {
-      background: linear-gradient(90deg, var(--c-sky), #fff);
-    }
-
-    .skill-card:nth-child(3) .skill-bar__fill {
-      background: linear-gradient(90deg, var(--c-yellow), var(--c-orange));
-    }
-
-    .skill-card:nth-child(4) .skill-bar__fill {
-      background: linear-gradient(90deg, var(--c-green), var(--c-sky));
-    }
-
-    /* ============================================================
-       ABOUT
-    ============================================================ */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: start;
-    }
-
-    .about-bio {
-      background: var(--c-bg2);
-      border-radius: var(--r-lg);
-      border: 2px solid rgba(168, 85, 247, 0.28);
-      padding: var(--sp-lg);
-    }
-
-    .about-bio p {
-      margin-bottom: var(--sp-sm);
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    .about-bio strong {
-      color: var(--c-pink);
-    }
-
-    .about-bio em {
-      font-style: normal;
-      color: var(--c-sky);
-      font-weight: 700;
-    }
-
-    /* Info card */
-    .info-card {
-      background: var(--c-bg2);
-      border-radius: var(--r-lg);
-      border: 2px solid rgba(0, 207, 255, 0.28);
-      padding: var(--sp-md);
-      margin-bottom: var(--sp-md);
-    }
-
-    .info-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 14px;
-    }
-
-    .info-row:last-child {
-      border-bottom: none;
-    }
-
-    .info-row__icon {
-      font-size: 16px;
-      width: 24px;
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    .info-row__key {
-      font-family: var(--f-pixel);
-      font-size: 6px;
-      color: var(--c-sky);
-      min-width: 76px;
-    }
-
-    .info-row__value {
-      font-weight: 700;
-      color: var(--c-text);
-      font-size: 13px;
-    }
-
-    .badge-available {
-      background: rgba(34, 238, 136, 0.18);
-      color: var(--c-green);
-      border: 1px solid rgba(34, 238, 136, 0.38);
-      border-radius: var(--r-pill);
-      padding: 3px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      animation: pulse 2s ease-in-out infinite;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    /* Education */
-    .edu-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--sp-sm);
-    }
-
-    .edu-card {
-      border-radius: var(--r-lg);
-      padding: var(--sp-md);
-      border: 2px solid;
-      transition: transform var(--t-base), box-shadow var(--t-base);
-    }
-
-    .edu-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-    }
-
-    .edu-card:nth-child(1) {
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(255, 79, 200, 0.06));
-      border-color: rgba(168, 85, 247, 0.38);
-    }
-
-    .edu-card:nth-child(2) {
-      background: linear-gradient(135deg, rgba(255, 140, 0, 0.18), rgba(255, 230, 0, 0.06));
-      border-color: rgba(255, 140, 0, 0.38);
-    }
-
-    .edu-card__icon {
-      font-size: 30px;
-      display: block;
-      margin-bottom: 10px;
-    }
-
-    .edu-card__degree {
-      font-family: var(--f-pixel);
-      font-size: 7px;
-      line-height: 1.9;
-      margin-bottom: 8px;
-    }
-
-    .edu-card:nth-child(1) .edu-card__degree {
-      color: var(--c-purple);
-    }
-
-    .edu-card:nth-child(2) .edu-card__degree {
-      color: var(--c-orange);
-    }
-
-    .edu-card__school {
-      font-family: var(--f-display);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--c-white);
-      margin-bottom: 6px;
-    }
-
-    .edu-card__meta {
-      font-size: 12px;
-      color: var(--c-muted);
-      font-weight: 600;
-    }
-
-    .edu-card__gpa {
-      margin-top: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.09);
-      border-radius: var(--r-pill);
-      padding: 4px 13px;
-      font-family: var(--f-display);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--c-yellow);
-    }
-
-    /* ============================================================
-       CONTACT
-    ============================================================ */
-    .contact-box {
-      background: linear-gradient(135deg, var(--c-bg2), var(--c-bg3));
-      border-radius: var(--r-xl);
-      padding: 4rem var(--sp-lg);
-      text-align: center;
-      border: 2px solid rgba(168, 85, 247, 0.38);
-      box-shadow: 0 0 60px rgba(168, 85, 247, 0.08);
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Animated border glow */
-    .contact-box::before {
-      content: '';
-      position: absolute;
-      inset: -2px;
-      border-radius: inherit;
-      background: linear-gradient(135deg, var(--c-purple), var(--c-pink), var(--c-sky), var(--c-purple));
-      background-size: 300% 300%;
-      z-index: -1;
-      animation: gradientShift 5s ease infinite;
-    }
-
-    .contact-box__title {
-      font-family: var(--f-display);
-      font-size: clamp(20px, 4vw, 34px);
-      font-weight: 900;
-      color: var(--c-white);
-      margin-bottom: 10px;
-    }
-
-    .contact-box__sub {
-      color: var(--c-muted);
-      font-size: 17px;
-      font-weight: 600;
-      margin-bottom: var(--sp-lg);
-    }
-
-    .contact-links {
-      display: flex;
-      gap: var(--sp-sm);
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .contact-link {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 20px;
-      border-radius: var(--r-md);
-      font-size: 14px;
-      font-weight: 700;
-      transition: transform var(--t-base), filter var(--t-base);
-      border: 2px solid;
-    }
-
-    .contact-link:hover {
-      transform: translateY(-4px) scale(1.05);
-      filter: brightness(1.2);
-    }
-
-    .contact-link--email {
-      background: rgba(255, 79, 200, 0.12);
-      color: var(--c-pink);
-      border-color: rgba(255, 79, 200, 0.38);
-    }
-
-    .contact-link--phone {
-      background: rgba(34, 238, 136, 0.12);
-      color: var(--c-green);
-      border-color: rgba(34, 238, 136, 0.38);
-    }
-
-    .contact-link--linkedin {
-      background: rgba(0, 207, 255, 0.12);
-      color: var(--c-sky);
-      border-color: rgba(0, 207, 255, 0.38);
-    }
-
-    .contact-link__icon {
-      font-size: 18px;
-    }
-
-    /* ============================================================
-       FOOTER
-    ============================================================ */
-    .footer {
-      text-align: center;
-      padding: var(--sp-lg);
-      border-top: 2px solid rgba(255, 255, 255, 0.05);
-      font-family: var(--f-pixel);
-      font-size: 8px;
-      color: var(--c-muted);
-      letter-spacing: 2px;
-      line-height: 2.2;
-    }
-
-    .footer__name {
-      background: linear-gradient(90deg, var(--c-sky), var(--c-pink), var(--c-yellow));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-size: 200% 100%;
-      animation: rainbowShift 3s linear infinite;
-    }
-
-    .footer__copy {
-      opacity: 0.45;
-      font-size: 7px;
-    }
-
-    /* ============================================================
-       SCROLLBAR
-    ============================================================ */
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: var(--c-bg);
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, var(--c-purple), var(--c-pink));
-      border-radius: 3px;
-    }
-
-    /* ============================================================
-       KEYFRAMES
-    ============================================================ */
-    @keyframes rainbowShift {
-      0% {
-        background-position: 0%
-      }
-
-      100% {
-        background-position: 200%
-      }
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    @keyframes floatBlob {
-
-      0%,
-      100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(-24px);
-      }
-    }
-
-    @keyframes twinkle {
-
-      0%,
-      100% {
-        opacity: 0.15;
-      }
-
-      50% {
-        opacity: 1;
-      }
-    }
-
-    @keyframes pulse {
-
-      0%,
-      100% {
-        transform: scale(1);
-      }
-
-      50% {
-        transform: scale(1.06);
-      }
-    }
-
-    @keyframes glowPulse {
-
-      0%,
-      100% {
-        box-shadow: none;
-      }
-
-      50% {
-        box-shadow: 0 0 18px rgba(255, 230, 0, 0.32);
-      }
-    }
-
-    @keyframes nameGlow {
-
-      0%,
-      100% {
-        text-shadow: 0 0 40px rgba(168, 85, 247, 0.5), 4px 4px 0 rgba(255, 79, 200, 0.3);
-      }
-
-      50% {
-        text-shadow: 0 0 60px rgba(0, 207, 255, 0.5), 4px 4px 0 rgba(0, 207, 255, 0.3);
-      }
-    }
-
-    @keyframes gradientShift {
-      0% {
-        background-position: 0% 50%;
-      }
-
-      50% {
-        background-position: 100% 50%;
-      }
-
-      100% {
-        background-position: 0% 50%;
-      }
-    }
-
-    /* ============================================================
-       RESPONSIVE
-    ============================================================ */
-    @media (max-width: 768px) {
-      .container {
-        padding: 0 var(--sp-sm);
-      }
-
-      .nav {
-        padding: 0 var(--sp-sm);
-      }
-
-      .nav__links {
-        gap: var(--sp-sm);
-      }
-
-      .section {
-        padding: var(--sp-xl) 0;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .edu-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero__stats {
-        gap: var(--sp-xs);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .nav__links {
-        display: none;
-      }
-
-      .hero__desc {
-        font-size: 15px;
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bharathraj J | Game Developer</title>
+<meta name="description" content="Game developer skilled in Phaser 3, Unity and TypeScript. 20+ web and mobile games shipped, including titles for the Flipkart-Shopsy platform. Play my games in the browser." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ==========================================================
+   GAME COLOR THEORY
+   Colors mean the same thing everywhere, like a game HUD:
+   Gold  = reward / play it now     (the one action I want you to take)
+   Cyan  = information / tech used  (stack, tools, skills)
+   Green = status / availability    (open to work, live, shipped)
+   Coral = energy / hover accent    (used sparingly)
+   Neutrals are a cool, slightly blue dark so the colors pop.
+========================================================== */
+:root{
+  --void:#0d1020; --panel:#151a30; --panel2:#1b2140; --line:#2a3159;
+  --text:#e8ebff; --muted:#a2abd0;
+  --gold:#ffc233; --gold-ink:#1a1300;
+  --cyan:#3fd0ff; --green:#4be38a; --coral:#ff5d73;
+  --f-head:'Chakra Petch',system-ui,sans-serif;
+  --f-body:'Barlow',system-ui,sans-serif;
+  --r:12px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--text);font:400 17px/1.6 var(--f-body);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:80px 0}
+h2{font:700 clamp(26px,4vw,38px)/1.15 var(--f-head);margin-bottom:8px}
+.lede{color:var(--muted);max-width:60ch;margin-bottom:36px}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;background:rgba(13,16,32,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font:700 18px var(--f-head)}
+.logo b{color:var(--gold)}
+.nav ul{display:flex;gap:28px;align-items:center}
+.nav li a{font:500 15px var(--f-head);color:var(--muted);transition:color .15s}
+.nav li a:hover{color:var(--text)}
+.status{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--f-head);color:var(--green);border:1px solid rgba(75,227,138,.4);padding:5px 12px;border-radius:999px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+
+/* HERO */
+.hero{padding:88px 0 56px;background:radial-gradient(60% 80% at 85% 0%,rgba(63,208,255,.10),transparent 60%),radial-gradient(50% 70% at 0% 100%,rgba(255,194,51,.07),transparent 60%)}
+.hero h1{font:700 clamp(40px,7.5vw,80px)/1 var(--f-head);letter-spacing:-.02em;margin-bottom:14px}
+.hero .role{font:600 clamp(18px,2.6vw,24px) var(--f-head);color:var(--cyan);margin-bottom:20px}
+.hero p.pitch{max-width:56ch;font-size:19px;margin-bottom:30px}
+.hero p.pitch b{color:var(--gold);font-weight:600}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{font:700 16px var(--f-head);padding:14px 26px;border-radius:var(--r);border:2px solid transparent;transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer}
+.btn-gold{background:var(--gold);color:var(--gold-ink);box-shadow:0 6px 24px rgba(255,194,51,.3)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(255,194,51,.45)}
+.btn-ghost{border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* HUD STATS */
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.hud div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.hud strong{display:block;font:700 34px/1.1 var(--f-head)}
+.hud span{color:var(--muted);font-size:14px}
+.hud div:nth-child(1) strong{color:var(--gold)}
+.hud div:nth-child(2) strong{color:var(--cyan)}
+.hud div:nth-child(3) strong{color:var(--green)}
+.hud div:nth-child(4) strong{color:var(--coral)}
+.bar{height:5px;border-radius:3px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:3px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.hud div:nth-child(1) .bar i{background:var(--gold)}
+.hud div:nth-child(2) .bar i{background:var(--cyan)}
+.hud div:nth-child(3) .bar i{background:var(--green)}
+.hud div:nth-child(4) .bar i{background:var(--coral)}
+
+/* LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;color:var(--muted);font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px}
+
+/* GAMES */
+#games{background:var(--panel)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
+.game{background:var(--void);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
+.game:hover{border-color:var(--gold)}
+.stage{position:relative;aspect-ratio:var(--ratio,16/10);display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,var(--panel2),var(--void))}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.play{display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;cursor:pointer;color:var(--text);font:600 15px var(--f-head)}
+.play .tri{width:76px;height:76px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(255,194,51,.18),0 8px 30px rgba(255,194,51,.35);transition:transform .15s}
+.play:hover .tri,.play:focus-visible .tri{transform:scale(1.08)}
+.tri::after{content:"";margin-left:6px;border-left:22px solid var(--gold-ink);border-top:13px solid transparent;border-bottom:13px solid transparent}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:5% 0 12%}
+.stage.has-thumb .play{position:absolute;inset:0;justify-content:flex-end;padding-bottom:14px;background:linear-gradient(180deg,transparent 60%,rgba(13,16,32,.88))}
+.stage.has-thumb .play .tri{width:56px;height:56px}
+.stage.has-thumb .tri::after{margin-left:4px;border-left-width:17px;border-top-width:11px;border-bottom-width:11px}
+.gbody{padding:22px}
+.gtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.gtop h3{font:700 22px var(--f-head)}
+.gtop small{color:var(--green);font:600 13px var(--f-head)}
+.gbody p{color:var(--muted);margin-bottom:14px;font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font:500 13px var(--f-head);color:var(--cyan);background:rgba(63,208,255,.09);border:1px solid rgba(63,208,255,.28);padding:3px 10px;border-radius:6px}
+.glinks{display:flex;gap:18px;margin-top:16px;font:600 14px var(--f-head)}
+.glinks a{color:var(--gold);border-bottom:2px solid rgba(255,194,51,.35)}
+.glinks a:hover{border-color:var(--gold)}
+.soon{display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:var(--r);padding:32px;color:var(--muted);min-height:200px}
+
+/* QUEST LOG */
+.quests{display:grid;gap:18px}
+.quest{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:var(--r);padding:26px 28px}
+.quest.live{border-left-color:var(--green)}
+.qhead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}
+.qhead h3{font:700 21px var(--f-head)}
+.qhead em{font-style:normal;color:var(--muted);font:500 15px var(--f-head)}
+.qrole{color:var(--cyan);font:600 15px var(--f-head);margin-bottom:12px}
+.quest li{position:relative;padding-left:20px;margin:6px 0;font-size:16px}
+.quest li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:8px;border-radius:2px;background:var(--gold)}
+
+/* LOADOUT */
+.loadout{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.slot{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.slot h3{font:700 17px var(--f-head);margin-bottom:14px;color:var(--cyan)}
+.skill{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;font-size:15px;border-bottom:1px solid rgba(255,255,255,.05)}
+.skill:last-child{border:0}
+.pips{display:flex;gap:4px}
+.pips i{width:16px;height:7px;border-radius:2px;background:var(--line)}
+.pips i.on{background:var(--gold)}
+.key{color:var(--muted);font-size:14px;margin-top:20px}
+
+/* ABOUT + CONTACT */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:start}
+.about p{margin-bottom:14px;max-width:62ch}
+.facts{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:8px 22px}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:15px}
+.facts div:last-child{border:0}
+.facts dt{color:var(--muted)}
+.facts dd{text-align:right;font-weight:600}
+#contact{background:linear-gradient(180deg,var(--void),#12163a)}
+.cta{background:var(--panel);border:2px solid var(--gold);border-radius:20px;padding:48px 32px;text-align:center;box-shadow:0 0 60px rgba(255,194,51,.10)}
+.cta h2{margin-bottom:10px}
+.cta p{color:var(--muted);margin:0 auto 28px;max-width:52ch}
+.cta .btns{justify-content:center}
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+@media (max-width:820px){
+  .hud{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr}
+  .nav ul li:not(:last-child){display:none}
+  section{padding:60px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
 </head>
-
 <body>
 
-  <!-- ─── RAINBOW BAR ─── -->
-  <div class="rainbow-bar" aria-hidden="true"></div>
-
-  <!-- ─── NAVIGATION ─── -->
-  <nav class="nav" role="navigation" aria-label="Main navigation">
-    <span class="nav__logo">BharathRaj · GameDev</span>
-    <ul class="nav__links">
-      <li><a href="#experience" class="nav__link">WORK</a></li>
-      <li><a href="#skills" class="nav__link">SKILLS</a></li>
-      <li><a href="#about" class="nav__link">ABOUT</a></li>
-      <li><a href="#contact" class="nav__link">HIRE ME</a></li>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">Bharath<b>raj</b></a>
+    <ul>
+      <li><a href="#games">Play</a></li>
+      <li><a href="#work">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><span class="status">Open to work</span></li>
     </ul>
-    <div class="nav__badge" aria-label="Open to work">🟢 OPEN</div>
-  </nav>
+  </div>
+</nav>
 
-  <!-- ─── HERO ─── -->
-  <header class="hero" id="top">
-    <div class="hero__blob hero__blob--1" aria-hidden="true"></div>
-    <div class="hero__blob hero__blob--2" aria-hidden="true"></div>
-    <div class="hero__blob hero__blob--3" aria-hidden="true"></div>
-    <div class="hero__stars" id="js-stars" aria-hidden="true"></div>
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Bharathraj J</h1>
+    <p class="role">Game Developer: Phaser 3, Unity and TypeScript</p>
+    <p class="pitch">I build fast, polished games for web and mobile. <b>20+ titles shipped</b>, including two games for the <b>Flipkart-Shopsy platform and its 75 million users</b>. Skip the résumé and play one first.</p>
+    <div class="btns">
+      <a class="btn btn-gold" href="#games">Play my games</a>
+      <a class="btn btn-ghost" href="#contact">Hire me</a>
+    </div>
 
-    <div class="hero__content">
-      <div class="hero__badge">LEVEL 3 GAME DEVELOPER · UNLOCKED</div>
-      <h1 class="hero__name">BHARATH RAJ J</h1>
-      <p class="hero__role">GAME DEVELOPER</p>
-      <p class="hero__desc">
-        Crafting <strong>high-performance 2D web games</strong> with Phaser 3 &amp; JavaScript ES6.
-        Shipped <em>20+ titles</em> played by <em>5 million+ players</em> on Flipkart-Shopsy.
-        Specialist in gameplay mechanics, SDK integrations &amp; multi-platform delivery.
-      </p>
+    <div class="hud" aria-label="Career stats">
+      <div><strong>20+</strong><span>Web and mobile games shipped</span><div class="bar"><i data-w="100"></i></div></div>
+      <div><strong>75M</strong><span>User base of Flipkart-Shopsy</span><div class="bar"><i data-w="92"></i></div></div>
+      <div><strong>30%</strong><span>Faster load times</span><div class="bar"><i data-w="30"></i></div></div>
+      <div><strong>11</strong><span>Sites on one custom SDK</span><div class="bar"><i data-w="75"></i></div></div>
+    </div>
 
-      <div class="hero__stats">
-        <div class="stat-pill">
-          <span class="stat-pill__number">2.5</span>
-          <span class="stat-pill__label">YRS XP</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-pill__number">20+</span>
-          <span class="stat-pill__label">GAMES</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-pill__number">5M+</span>
-          <span class="stat-pill__label">PLAYERS</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-pill__number">11x</span>
-          <span class="stat-pill__label">PLATFORMS</span>
-        </div>
-      </div>
+    <p class="legend" aria-label="Color guide">
+      <span><i style="background:var(--gold)"></i>Gold: play it</span>
+      <span><i style="background:var(--cyan)"></i>Cyan: tech and tools</span>
+      <span><i style="background:var(--green)"></i>Green: live and available</span>
+    </p>
+  </div>
+</header>
 
-      <div class="hero__actions">
-        <a href="#contact" class="btn btn--primary">▶ HIRE ME</a>
-        <a href="#experience" class="btn btn--secondary">◉ VIEW WORK</a>
+<section id="games">
+  <div class="wrap">
+    <h2>Play my games</h2>
+    <p class="lede">Every game here runs in your browser. Press play, no install needed.</p>
+    <div class="games" id="js-games"></div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="lede">Two studios, one focus: games that load fast and run well on phones.</p>
+    <div class="quests">
+      <article class="quest live">
+        <div class="qhead"><h3>MoneyPlant.AI</h3><em>Dec 2025 to Apr 2026</em></div>
+        <p class="qrole">Game Developer: Phaser 3, TypeScript, Unity 2D/3D</p>
+        <ul>
+          <li>Developed two high-performance Phaser 2D games for the Flipkart-Shopsy platform, which has a 75 million user base.</li>
+          <li>Designed and implemented core gameplay mechanics, UI systems, scoring systems and performance optimizations for smooth play on mobile devices.</li>
+          <li>Integrated the games with the native SDK for seamless WebView and SDK communication.</li>
+          <li>Worked with designers and backend teams to deliver scalable in-app gaming experiences for millions of users.</li>
+        </ul>
+      </article>
+      <article class="quest">
+        <div class="qhead"><h3>Meena Games Studio</h3><em>Aug 2023 to Jul 2025</em></div>
+        <p class="qrole">Game Developer: Phaser 3, TypeScript, Unity 2D/3D</p>
+        <ul>
+          <li>Built and launched 20+ web and mobile games with strong engagement and retention.</li>
+          <li>Developed interactive 2D web games with Phaser 3, JavaScript ES6, HTML5 and CSS3, including gameplay mechanics, animations and physics.</li>
+          <li>Built mini slot games and betting-style reward games focused on user engagement and retention.</li>
+          <li>Made Unity 2D and 3D gameplay prototypes in C#: player controllers, obstacle spawning, prefabs, scene management and mobile deployment.</li>
+          <li>Integrated a custom SDK so one game source runs across 11 websites, working with designers and senior developers on APIs and SDKs.</li>
+          <li>Improved load speed by 30% through optimized rendering and code structure, with stable play across devices.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lede">Rated on a five-segment scale, with Phaser and JavaScript as my strongest tools.</p>
+    <div class="loadout" id="js-skills"></div>
+    <p class="key">Five segments: expert at five, comfortable at four, working knowledge at three, still learning at two.</p>
+    <p class="key">Also use: Unity Editor, VS Code, FileZilla, and AI coding tools (Claude, Codex, Antigravity). Strengths: problem-solving, teamwork, communication and quick learning.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <p>I'm a game developer from Chennai with 2.5 years of experience building web and mobile games. Phaser 3 and TypeScript are my main tools, and I also build Unity 2D and 3D gameplay in C#. I care most about performance, smooth mobile play and mechanics that keep players engaged.</p>
+      <p>I've integrated games with native SDKs and WebViews, and built a custom SDK that lets one game run on 11 websites. I'm open to relocating for the right team.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Location</dt><dd>Chennai, India</dd></div>
+      <div><dt>Status</dt><dd style="color:var(--green)">Open to work, will relocate</dd></div>
+      <div><dt>Languages</dt><dd>English, Tamil, Telugu</dd></div>
+      <div><dt>B.Tech ECE</dt><dd>SRM Institute, 2022 to 2025, 7.2 CGPA</dd></div>
+      <div><dt>Diploma EEE</dt><dd>Murugappa Polytechnic, 2017 to 2020, 6.54 CGPA</dd></div>
+      <div><dt>Certificate</dt><dd>Java Full Stack (Java, Spring Boot)</dd></div>
+      <div><dt>Talk</dt><dd>Phaser 3 and web game creation, SRM University</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Let's build your next game</h2>
+      <p>Open to full-time roles, freelance projects and game dev collaborations.</p>
+      <div class="btns">
+        <a class="btn btn-gold" href="mailto:bharath1410raj@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/bharath-raj-ldn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn btn-ghost" href="tel:+916380592748">+91 6380592748</a>
       </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <div class="divider"></div>
+<footer>Bharathraj J, Game Developer, Chennai. 2026</footer>
 
-  <!-- ─── ACHIEVEMENTS ─── -->
-  <section class="section" aria-labelledby="achievements-heading">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-header__num section-header__num--sky">01</span>
-        <h2 class="section-header__title" id="achievements-heading">ACHIEVEMENTS UNLOCKED</h2>
-        <div class="section-header__line" aria-hidden="true"></div>
-      </div>
+<script>
+/* ADD NEW GAMES HERE. ratio = width / height, e.g. "16 / 10" or "9 / 16" */
+const GAMES = [
+  {
+    title: 'Basic Slot Game',
+    status: 'Playable',
+    desc: 'A slot game with reels, paylines and win handling, built with Phaser 3 and JavaScript.',
+    url: 'https://bharathjbr18.github.io/Basic-Slot-Game/',
+    repo: 'https://github.com/bharathjbr18/Basic-Slot-Game',
+    thumb: 'images/slot-game-thumb.webp',
+    ratio: '16 / 10',
+    tags: ['Phaser 3', 'JavaScript', 'Slot']
+  }
+];
 
-      <div class="achievements-grid">
-        <div class="achievement-card reveal">
-          <span class="achievement-card__emoji">🎮</span>
-          <span class="achievement-card__number">20+</span>
-          <div class="achievement-card__label">Games<br>Launched</div>
-        </div>
-        <div class="achievement-card reveal" style="transition-delay:0.1s">
-          <span class="achievement-card__emoji">⚡</span>
-          <span class="achievement-card__number">30%</span>
-          <div class="achievement-card__label">Load Speed<br>Boosted</div>
-        </div>
-        <div class="achievement-card reveal" style="transition-delay:0.2s">
-          <span class="achievement-card__emoji">👾</span>
-          <span class="achievement-card__number">5M+</span>
-          <div class="achievement-card__label">Players<br>Reached</div>
-        </div>
-        <div class="achievement-card reveal" style="transition-delay:0.3s">
-          <span class="achievement-card__emoji">🌐</span>
-          <span class="achievement-card__number">11x</span>
-          <div class="achievement-card__label">Multi-Site<br>SDK Built</div>
-        </div>
-      </div>
-    </div>
-  </section>
+const SKILLS = {
+  'Game engines': [['Phaser 3', 5], ['Unity 2D and 3D', 3], ['PixiJS', 3]],
+  'Languages': [['JavaScript ES6+', 5], ['TypeScript', 4], ['C#', 3], ['Java', 2], ['Python', 2]],
+  'Web and data': [['HTML5 and CSS3', 5], ['React.js', 3], ['WebGL', 3], ['SQL (MySQL)', 3]],
+  'SDKs and tools': [['SDK and WebView integration', 5], ['Analytics, social and monetization SDKs', 4], ['Git and GitHub', 4], ['Webpack', 3], ['Phaser Editor and GIMP', 3]]
+};
 
-  <div class="divider"></div>
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
 
-  <!-- ─── EXPERIENCE ─── -->
-  <section class="section" id="experience" aria-labelledby="experience-heading">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-header__num section-header__num--green">02</span>
-        <h2 class="section-header__title" id="experience-heading">WORK HISTORY</h2>
-        <div class="section-header__line" aria-hidden="true"></div>
-      </div>
+function gameCard(g) {
+  const card = el('article', 'game');
+  const stage = el('div', 'stage');
+  stage.style.setProperty('--ratio', g.ratio || '16 / 10');
 
-      <div class="experience-list">
+  const btn = el('button', 'play');
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'Play ' + g.title);
+  btn.append(el('span', 'tri'), el('span', '', 'Press to play'));
+  /* loads only on click so the page stays fast */
+  btn.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = g.url;
+    f.title = g.title;
+    f.allow = 'fullscreen; autoplay';
+    f.allowFullscreen = true;
+    stage.replaceChildren(f);
+  });
+  if (g.thumb) {
+    const img = el('img');
+    img.src = g.thumb;
+    img.alt = g.title + ' preview';
+    img.loading = 'lazy';
+    stage.classList.add('has-thumb');
+    stage.append(img);
+  }
+  stage.append(btn);
 
-        <!-- Job 1 -->
-        <article class="experience-card experience-card--current reveal reveal--left">
-          <div class="experience-card__header">
-            <div>
-              <div class="experience-card__company">
-                MONEYPLANT.AI
-                <span class="badge-live">● LIVE</span>
-              </div>
-              <div class="experience-card__title">Game Developer — Phaser 3</div>
-            </div>
-            <div class="experience-card__date">DEC 2025 — PRESENT</div>
-          </div>
+  const body = el('div', 'gbody');
+  const top = el('div', 'gtop');
+  top.append(el('h3', '', g.title), el('small', '', g.status || 'Playable'));
+  const tags = el('div', 'tags');
+  (g.tags || []).forEach(t => tags.append(el('span', 'tag', t)));
+  const links = el('div', 'glinks');
+  const open = el('a', '', 'Open full screen');
+  open.href = g.url; open.target = '_blank'; open.rel = 'noopener noreferrer';
+  links.append(open);
+  if (g.repo) {
+    const code = el('a', '', 'View code');
+    code.href = g.repo; code.target = '_blank'; code.rel = 'noopener noreferrer';
+    links.append(code);
+  }
+  body.append(top, el('p', '', g.desc), tags, links);
+  card.append(stage, body);
+  return card;
+}
 
-          <ul class="experience-card__bullets">
-            <li>Built two high-performance Phaser-based 2D games for Flipkart-Shopsy — live to 5M+ players at 5%
-              rollout.</li>
-            <li>Designed gameplay mechanics, UI systems, scoring engines &amp; mobile performance optimizations from
-              scratch.</li>
-            <li>Integrated games with native SDK enabling seamless WebView–SDK communication.</li>
-            <li>Shipped scalable in-app gaming experiences collaborating with designers and backend engineers.</li>
-          </ul>
+const grid = document.getElementById('js-games');
+GAMES.forEach(g => grid.append(gameCard(g)));
+const soon = el('div', 'soon');
+soon.append(el('p', '', 'More playable games are on the way.'));
+grid.append(soon);
 
-          <div class="tag-group">
-            <span class="tag tag--green">PHASER 3</span>
-            <span class="tag tag--green">SDK INTEGRATION</span>
-            <span class="tag tag--green">WEBVIEW</span>
-            <span class="tag tag--green">FLIPKART</span>
-            <span class="tag tag--green">JS ES6</span>
-          </div>
-        </article>
+const loadout = document.getElementById('js-skills');
+Object.entries(SKILLS).forEach(([group, items]) => {
+  const slot = el('div', 'slot');
+  slot.append(el('h3', '', group));
+  items.forEach(([name, lvl]) => {
+    const row = el('div', 'skill');
+    const pips = el('span', 'pips');
+    pips.setAttribute('role', 'img');
+    pips.setAttribute('aria-label', lvl + ' of 5');
+    for (let i = 1; i <= 5; i++) pips.append(el('i', i <= lvl ? 'on' : ''));
+    row.append(el('span', '', name), pips);
+    slot.append(row);
+  });
+  loadout.append(slot);
+});
 
-        <!-- Job 2 -->
-        <article class="experience-card experience-card--prev reveal reveal--left" style="transition-delay:0.1s">
-          <div class="experience-card__header">
-            <div>
-              <div class="experience-card__company">MEENA GAMES STUDIO</div>
-              <div class="experience-card__title">Game Developer — Phaser 3</div>
-            </div>
-            <div class="experience-card__date">AUG 2023 — JUL 2025</div>
-          </div>
-
-          <ul class="experience-card__bullets">
-            <li>Developed 20+ interactive 2D web games using Phaser 3, JavaScript ES6, HTML5 &amp; CSS3.</li>
-            <li>Built a custom SDK enabling one codebase to run seamlessly across 11 websites.</li>
-            <li>Achieved 30% faster load speeds via optimized rendering and code structure.</li>
-            <li>Implemented game mechanics, animations, physics &amp; multi-platform compatibility.</li>
-          </ul>
-
-          <div class="tag-group">
-            <span class="tag tag--sky">PHASER 3</span>
-            <span class="tag tag--sky">TYPESCRIPT</span>
-            <span class="tag tag--sky">CUSTOM SDK</span>
-            <span class="tag tag--sky">GIT</span>
-            <span class="tag tag--sky">WEBPACK</span>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- ─── SKILLS ─── -->
-  <section class="section" id="skills" aria-labelledby="skills-heading">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-header__num section-header__num--pink">03</span>
-        <h2 class="section-header__title" id="skills-heading">POWER LEVELS</h2>
-        <div class="section-header__line" aria-hidden="true"></div>
-      </div>
-
-      <div class="skills-grid">
-
-        <div class="skill-card reveal">
-          <div class="skill-card__header">
-            <span class="skill-card__icon">🎯</span> Game Engines
-          </div>
-          <div class="skill-bar">
-            <div class="skill-bar__meta">
-              <span>Phaser 3</span><span class="skill-bar__pct">95</span>
-            </div>
-            <div class="skill-bar__track">
-              <div class="skill-bar__fill" data-width="95"></div>
-            </div>
-          </div>
-          <div class="skill-bar">
-            <div class="skill-bar__meta">
-              <span>Pixi.js</span><span class="skill-bar__pct">75</span>
-            </div>
-            <div class="skill-bar__track">
-              <div class="skill-bar__fill" data-width="75"></div>
-            </div>
-          </div>
-          <div class="skill-bar">
-            <div class="skill-bar__meta">
-              <span>Unity</span><span class="skill-bar__pct">65</span>
-            </div>
-            <div class="skill-bar__track">
-              <div class="skill-bar__fill" data-width="65"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="skill-card reveal" style="transition-delay:0.1s">
-          <div class="skill-card__header">
-            <span class="skill-card__icon">💻</span> Languages
-          </div>
-          <div class="skill-bar">
-            <div class="skill-bar__meta">
-              <span>JavaScript ES6+</span><span class="skill-bar__pct">95</span>
-            </div>
-            <div class="skill-bar__track">
-              <div class="skill-bar__fill" data-width="95"></div>
-            </div>
-          </div>
-          <div class="skill-bar">
-            <div class="skill-bar__meta">
-              <span>TypeScript</span><span class="skill-bar__pct">75</span>
-            </div>
-            <div class="skill-bar__track">
-              <div class="skill-bar__fill" data-width="75"></div>
-            </div>
-          </div>
-          <div class="skill-bar">
-            <div class="skill-bar__meta">
-              <span>C# / Java / Python</span><span class="skill-bar__pct">60</span>
-            </div>
-            <div class="skill-bar__track">
-              <div class="skill-bar__fill" data-width="60"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="skill-card reveal" style="transition-delay:0.2s">
-          <div class="skill-card__header">
-            <span class="skill-card__icon">🌐</span> Web Technologies
-          </div>
-          <div class="skill-bar">
-            <div class="skill-bar__meta">
-              <span>HTML5 / CSS3</span><span class="skill-bar__pct">90</span>
-            </div>
-            <div class="skill-bar__track">
-              <div class="skill-bar__fill" data-width="90"></div>
-            </div>
-          </div>
-          <div class="skill-bar">
-            <div class="skill-bar__meta">
-              <span>React.js</span><span class="skill-bar__pct">70</span>
-            </div>
-            <div class="skill-bar__track">
-              <div class="skill-bar__fill" data-width="70"></div>
-            </div>
-          </div>
-          <div class="skill-bar">
-            <div class="skill-bar__meta">
-              <span>WebGL</span><span class="skill-bar__pct">65</span>
-            </div>
-            <div class="skill-bar__track">
-              <div class="skill-bar__fill" data-width="65"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="skill-card reveal" style="transition-delay:0.3s">
-          <div class="skill-card__header">
-            <span class="skill-card__icon">🔧</span> Tools &amp; SDKs
-          </div>
-          <div class="skill-bar">
-            <div class="skill-bar__meta">
-              <span>SDK Integration</span><span class="skill-bar__pct">90</span>
-            </div>
-            <div class="skill-bar__track">
-              <div class="skill-bar__fill" data-width="90"></div>
-            </div>
-          </div>
-          <div class="skill-bar">
-            <div class="skill-bar__meta">
-              <span>Git / GitHub</span><span class="skill-bar__pct">85</span>
-            </div>
-            <div class="skill-bar__track">
-              <div class="skill-bar__fill" data-width="85"></div>
-            </div>
-          </div>
-          <div class="skill-bar">
-            <div class="skill-bar__meta">
-              <span>Webpack / GIMP</span><span class="skill-bar__pct">70</span>
-            </div>
-            <div class="skill-bar__track">
-              <div class="skill-bar__fill" data-width="70"></div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- ─── ABOUT ─── -->
-  <section class="section" id="about" aria-labelledby="about-heading">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-header__num section-header__num--yellow">04</span>
-        <h2 class="section-header__title" id="about-heading">PLAYER PROFILE</h2>
-        <div class="section-header__line" aria-hidden="true"></div>
-      </div>
-
-      <div class="about-grid">
-        <!-- Bio -->
-        <div class="about-bio reveal reveal--left">
-          <p>I'm a <strong>Game Developer</strong> from Chennai with 2.5 years of hands-on experience
-            building browser games that millions of people actually play. My weapon of choice: <em>Phaser 3</em>.</p>
-          <p>At <strong>MoneyPlant.AI</strong>, I'm building games for Flipkart-Shopsy — handling everything
-            from core gameplay loops to native SDK integrations. At Meena Games, I engineered a custom SDK
-            that let one codebase run across <em>11 different platforms</em>.</p>
-          <p>I obsess over <strong>performance</strong>, smooth mobile experiences, and gameplay that keeps
-            players hooked. Open to relocating for the right opportunity.</p>
-        </div>
-
-        <!-- Info + Education -->
-        <div class="reveal reveal--right">
-          <div class="info-card">
-            <div class="info-row">
-              <span class="info-row__icon">📍</span>
-              <span class="info-row__key">LOCATION</span>
-              <span class="info-row__value">Chennai, India</span>
-            </div>
-            <div class="info-row">
-              <span class="info-row__icon">✅</span>
-              <span class="info-row__key">STATUS</span>
-              <span class="info-row__value">
-                <span class="badge-available">● Available · Relocate</span>
-              </span>
-            </div>
-            <div class="info-row">
-              <span class="info-row__icon">⚡</span>
-              <span class="info-row__key">STACK</span>
-              <span class="info-row__value">Phaser 3 · JS · SDK</span>
-            </div>
-            <div class="info-row">
-              <span class="info-row__icon">🗣️</span>
-              <span class="info-row__key">LANGS</span>
-              <span class="info-row__value">English · Tamil · Telugu</span>
-            </div>
-            <div class="info-row">
-              <span class="info-row__icon">✉️</span>
-              <span class="info-row__key">EMAIL</span>
-              <span class="info-row__value" style="font-size:11px">bharath1410raj@gmail.com</span>
-            </div>
-            <div class="info-row">
-              <span class="info-row__icon">📞</span>
-              <span class="info-row__key">PHONE</span>
-              <span class="info-row__value">+91 6380592748</span>
-            </div>
-          </div>
-
-          <div class="edu-grid">
-            <div class="edu-card reveal">
-              <span class="edu-card__icon">🎓</span>
-              <div class="edu-card__degree">B.TECH — ECE (PT)</div>
-              <div class="edu-card__school">SRM Institute of Science &amp; Technology</div>
-              <div class="edu-card__meta">2022 – 2025 · Chennai</div>
-              <div class="edu-card__gpa">⭐ 7.2 CGPA</div>
-            </div>
-            <div class="edu-card reveal" style="transition-delay:0.1s">
-              <span class="edu-card__icon">📜</span>
-              <div class="edu-card__degree">DIPLOMA — EEE</div>
-              <div class="edu-card__school">Murugappa Polytechnic College</div>
-              <div class="edu-card__meta">2017 – 2020 · Avadi</div>
-              <div class="edu-card__gpa">⭐ 6.54 CGPA</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- ─── CONTACT ─── -->
-  <section class="section" id="contact" aria-labelledby="contact-heading">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-header__num section-header__num--purple">05</span>
-        <h2 class="section-header__title" id="contact-heading">LET'S COLLABORATE</h2>
-        <div class="section-header__line" aria-hidden="true"></div>
-      </div>
-
-      <div class="contact-box reveal">
-        <h3 class="contact-box__title">READY TO BUILD SOMETHING EPIC?</h3>
-        <p class="contact-box__sub">Open for full-time roles, freelance projects &amp; game dev collabs.</p>
-        <div class="contact-links">
-          <a href="mailto:bharath1410raj@gmail.com" class="contact-link contact-link--email">
-            <span class="contact-link__icon">✉️</span>
-            bharath1410raj@gmail.com
-          </a>
-          <a href="tel:+916380592748" class="contact-link contact-link--phone">
-            <span class="contact-link__icon">📞</span>
-            +91 6380592748
-          </a>
-          <a href="https://linkedin.com/in/bharath-raj-ldn" target="_blank" rel="noopener noreferrer"
-            class="contact-link contact-link--linkedin">
-            <span class="contact-link__icon">💼</span>
-            LinkedIn Profile
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── FOOTER ─── -->
-  <footer class="footer">
-    <div class="footer__name">BHARATH RAJ J</div>
-    <div class="footer__copy">GAME DEVELOPER · CHENNAI · © 2026 · PRESS START TO PLAY</div>
-  </footer>
-
-  <!-- ============================================================
-       JAVASCRIPT
-  ============================================================ -->
-  <script>
-    /* ----------------------------------------------------------
-       1. STARFIELD
-    ---------------------------------------------------------- */
-    const Starfield = (() => {
-      const COUNT = 80;
-
-      function init() {
-        const container = document.getElementById('js-stars');
-        const fragment = document.createDocumentFragment();
-
-        for (let i = 0; i < COUNT; i++) {
-          const star = document.createElement('div');
-          const size = Math.random() * 2.5 + 0.8;
-          star.className = 'star';
-          star.style.cssText = [
-            `width:${size}px`,
-            `height:${size}px`,
-            `left:${Math.random() * 100}%`,
-            `top:${Math.random() * 100}%`,
-            `animation-duration:${2 + Math.random() * 4}s`,
-            `animation-delay:-${Math.random() * 4}s`
-          ].join(';');
-          fragment.appendChild(star);
-        }
-
-        container.appendChild(fragment);
-      }
-
-      return { init };
-    })();
-
-
-    /* ----------------------------------------------------------
-       3. SCROLL REVEAL
-    ---------------------------------------------------------- */
-    const ScrollReveal = (() => {
-      const OPTIONS = { threshold: 0.14 };
-
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);   // fire once
-          }
-        });
-      }, OPTIONS);
-
-      function init() {
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-      }
-
-      return { init };
-    })();
-
-
-    /* ----------------------------------------------------------
-       4. SKILL BARS
-    ---------------------------------------------------------- */
-    const SkillBars = (() => {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.querySelectorAll('.skill-bar__fill').forEach(bar => {
-              bar.style.width = `${bar.dataset.width}%`;
-            });
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.28 });
-
-      function init() {
-        document.querySelectorAll('.skill-card').forEach(card => observer.observe(card));
-      }
-
-      return { init };
-    })();
-
-
-    /* ----------------------------------------------------------
-       BOOTSTRAP
-    ---------------------------------------------------------- */
-    Starfield.init();
-    ScrollReveal.init();
-    SkillBars.init();
-  </script>
-
+/* the one page-load moment: HUD bars fill */
+requestAnimationFrame(() => setTimeout(() => {
+  document.querySelectorAll('.bar i').forEach(b => { b.style.width = b.dataset.w + '%'; });
+}, 150));
+</script>
 </body>
-
 </html>
